@@ -1,0 +1,8 @@
+{
+  "appId": "com.azzura.barometre",
+  "appName": "Baromètre Azzura",
+  "webDir": "www",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "force"
+  }
+}

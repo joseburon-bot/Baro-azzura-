@@ -1,0 +1,192 @@
+name: Construire l'APK Baromètre Azzura
+
+# Fichiers du dépôt : index.html, package.json, capacitor.config.json
+# Ce fichier doit se trouver sous le chemin : .github/workflows/build.yml
+# Le code Android (plugin baromètre) et la clé de signature sont inclus ci-dessous.
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Preparer les fichiers
+        run: |
+          mkdir -p www extra
+          cp index.html www/index.html
+          cat > extra/MainActivity.java <<'EOF_MAIN'
+          package com.azzura.barometre;
+
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  registerPlugin(BarometerPlugin.class);
+                  registerPlugin(BordPlugin.class);
+                  super.onCreate(savedInstanceState);
+              }
+          }
+          EOF_MAIN
+          cat > extra/BarometerPlugin.java <<'EOF_BARO'
+          package com.azzura.barometre;
+
+          import android.content.Context;
+          import android.hardware.Sensor;
+          import android.hardware.SensorEvent;
+          import android.hardware.SensorEventListener;
+          import android.hardware.SensorManager;
+          import com.getcapacitor.JSObject;
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginCall;
+          import com.getcapacitor.PluginMethod;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+
+          @CapacitorPlugin(name = "CapacitorBarometer")
+          public class BarometerPlugin extends Plugin implements SensorEventListener {
+              private SensorManager sm;
+              private Sensor pressure;
+              private boolean running = false;
+
+              @Override
+              public void load() {
+                  sm = (SensorManager) getContext().getSystemService(Context.SENSOR_SERVICE);
+                  pressure = sm != null ? sm.getDefaultSensor(Sensor.TYPE_PRESSURE) : null;
+              }
+
+              @PluginMethod
+              public void isAvailable(PluginCall call) {
+                  JSObject r = new JSObject();
+                  r.put("isAvailable", pressure != null);
+                  call.resolve(r);
+              }
+
+              @PluginMethod
+              public void startMeasurementUpdates(PluginCall call) {
+                  if (pressure == null) {
+                      call.reject("Pas de baromètre");
+                      return;
+                  }
+                  if (!running) {
+                      running = sm.registerListener(this, pressure, SensorManager.SENSOR_DELAY_NORMAL);
+                  }
+                  call.resolve();
+              }
+
+              @PluginMethod
+              public void stopMeasurementUpdates(PluginCall call) {
+                  if (running && sm != null) {
+                      sm.unregisterListener(this);
+                      running = false;
+                  }
+                  call.resolve();
+              }
+
+              @Override
+              public void onSensorChanged(SensorEvent e) {
+                  JSObject o = new JSObject();
+                  o.put("pressure", (double) e.values[0]);
+                  o.put("timestamp", System.currentTimeMillis());
+                  notifyListeners("measurement", o);
+              }
+
+              @Override
+              public void onAccuracyChanged(Sensor sensor, int accuracy) {}
+
+              @Override
+              protected void handleOnDestroy() {
+                  if (running && sm != null) sm.unregisterListener(this);
+                  running = false;
+              }
+          }
+          EOF_BARO
+          cat > extra/BordPlugin.java <<'EOF_BORD'
+          package com.azzura.barometre;
+
+          import android.content.Context;
+          import android.os.Build;
+          import android.os.VibrationEffect;
+          import android.os.Vibrator;
+          import android.view.WindowManager;
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginCall;
+          import com.getcapacitor.PluginMethod;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+
+          @CapacitorPlugin(name = "AzzuraBord")
+          public class BordPlugin extends Plugin {
+
+              @PluginMethod
+              public void keepAwake(PluginCall call) {
+                  getActivity().runOnUiThread(() ->
+                      getActivity().getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON));
+                  call.resolve();
+              }
+
+              @PluginMethod
+              public void allowSleep(PluginCall call) {
+                  getActivity().runOnUiThread(() ->
+                      getActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON));
+                  call.resolve();
+              }
+
+              @PluginMethod
+              public void vibrate(PluginCall call) {
+                  try {
+                      Vibrator v = (Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
+                      if (v != null) {
+                          long[] p = {0, 400, 200, 400, 200, 400};
+                          if (Build.VERSION.SDK_INT >= 26) {
+                              v.vibrate(VibrationEffect.createWaveform(p, -1));
+                          } else {
+                              v.vibrate(p, -1);
+                          }
+                      }
+                  } catch (Exception ignored) {}
+                  call.resolve();
+              }
+          }
+          EOF_BORD
+          base64 -d > debug.keystore <<'EOF_KEY'
+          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
+          EOF_KEY
+
+      - name: Installer Capacitor et creer le projet Android
+        run: |
+          npm install
+          npx cap add android
+
+      - name: Ajouter le plugin barometre et la vibration
+        run: |
+          PKG=android/app/src/main/java/com/azzura/barometre
+          mkdir -p "$PKG"
+          cp extra/*.java "$PKG"/
+          sed -i 's#<application#<uses-permission android:name="android.permission.VIBRATE" />\n    <application#' android/app/src/main/AndroidManifest.xml
+          mkdir -p ~/.android
+          cp debug.keystore ~/.android/debug.keystore
+
+      - name: Compiler l'APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Barometre-Azzura-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
