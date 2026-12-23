@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Baromètre à bord</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1a2b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Baromètre">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#0b1a2b;--card:#13283f;--nav:#0f2236;--txt:#e8f1fa;--mut:#8fa6bd;--ok:#3ecf8e;--up:#4aa8ff;--warn:#ffb020;--gale:#ff7a1a;--storm:#ff3b3b;--accent:#3ecf8e;--azura:#4aa8ff;--border:#ffffff1a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -12,7 +19,6 @@ body{display:flex;justify-content:center}
 body.night{--bg:#120000;--card:#220606;--nav:#190404;--txt:#ff6b6b;--mut:#a54545;--ok:#c44545;--up:#d9534f;--warn:#e06040;--gale:#f04030;--storm:#ff2020;--accent:#ff6b6b;--azura:#ff6b6b;--border:#ff6b6b33}
 body[data-level="0"]{--accent:var(--ok)}body[data-level="-1"]{--accent:var(--up)}body[data-level="1"]{--accent:var(--warn)}
 body[data-level="2"]{--accent:var(--warn)}body[data-level="3"]{--accent:var(--gale)}body[data-level="4"]{--accent:var(--storm)}
-
 .shell{width:100%;max-width:480px;height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden}
 header{flex:0 0 auto;background:var(--bg);display:flex;border-bottom:1px solid var(--border);z-index:20}
 .title-grp h1{font-size:17px;margin:0;font-weight:700;display:flex;align-items:center;gap:6px}
@@ -23,20 +29,15 @@ header{flex:0 0 auto;background:var(--bg);display:flex;border-bottom:1px solid v
 .pill-btn.danger{background:#5a1f24;color:#ffd6d9;border-color:#ff5a6655}
 .pill-btn.ok{background:var(--ok);color:#0b1a2b;border-color:transparent}
 body.night .pill-btn.ok{color:#120000}
-
 main{flex:1 1 auto;overflow-y:auto;padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
 .view{display:none;flex-direction:column;gap:12px}
 .view.active{display:flex}
-
-/* Alert banner */
-.banner{display:none;border-radius:14px;padding:12px 14px;background:var(--accent);color:#0b1a2b;font-weight:700;font-size:15px}
+.banner{display:none;border-radius:14px;padding:12px 14px;background:var(--accent);color:#0b1a2b;font-weight:700;font-size:15px;margin-bottom:12px}
 body.night .banner{color:#120000}
 .banner.show{display:block;animation:pulse 1s infinite}
 .banner small{display:block;font-weight:500;margin-top:3px;font-size:13px}
 .banner button{margin-top:8px;background:#0b1a2b;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
 @keyframes pulse{50%{opacity:.75}}
-
-/* Cards */
 .card{background:var(--card);border-radius:16px;padding:14px;border:1px solid var(--border)}
 .card h2{font-size:13px;margin:0 0 10px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.4px;display:flex;justify-content:space-between;align-items:center}
 .hero{text-align:center;border:2px solid var(--accent);padding:16px 14px}
@@ -47,24 +48,20 @@ body.night .banner{color:#120000}
 .label{font-size:20px;font-weight:700;color:var(--accent)}
 .delta{color:var(--mut);font-size:14px;margin-top:2px}
 .note{color:var(--mut);font-size:12px;margin-top:6px;line-height:1.35}
-
 .badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;background:var(--bg);color:var(--txt);border:1px solid var(--border);margin-left:6px;vertical-align:middle}
 .badge.rec{color:var(--ok);border-color:var(--ok)}
 .badge.stop{color:var(--warn);border-color:var(--warn)}
 .badge.arch{color:var(--up);border-color:var(--up)}
-
-.view-banner{display:none;background:#1d3b5c;border:1px solid var(--up);color:var(--txt);border-radius:12px;padding:10px 12px;font-size:13px;align-items:center;justify-content:space-between;gap:8px}
+.view-banner{display:none;background:#1d3b5c;border:1px solid var(--up);color:var(--txt);border-radius:12px;padding:10px 12px;font-size:13px;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .view-banner.show{display:flex}
 body.night .view-banner{background:#330b0b;border-color:var(--accent)}
-
 .chips{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}
 .chip{flex:1;min-width:40px;background:var(--bg);color:var(--mut);border:0;border-radius:9px;padding:7px 3px;font-size:12px;cursor:pointer}
+.ana-tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.ana-tbl td{padding:6px 4px;border-bottom:1px solid var(--border)}.ana-tbl td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}.ana-verdict{font-size:16px;font-weight:700;color:var(--accent)}.ana-txt{font-size:13px;line-height:1.45;margin-top:6px}
 .chip.on{color:var(--txt);outline:2px solid var(--accent);font-weight:600}
-
 canvas{width:100%;display:block;touch-action:none}
 #cvMini{height:120px}
 #cvFull{height:290px}
-
 .row{display:flex;gap:8px;align-items:center}
 input[type=number],input[type=text],select{background:var(--bg);color:var(--txt);border:1px solid var(--mut);border-radius:11px;padding:10px 12px;font-size:16px;min-width:0}
 input[type=number]{flex:1}
@@ -75,28 +72,21 @@ body.night .btn{color:#120000}
 .btn.danger{background:#5a1f24;color:#ffd6d9;border:1px solid #ff5a6655}
 .btn.sm{padding:7px 10px;font-size:12px;border-radius:9px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-
 .sw{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
 .sw:last-child{border:0}
 .sw input[type=checkbox]{width:20px;height:20px}
 .scale{width:100%;border-collapse:collapse;font-size:13px}
 .scale td{padding:6px 4px;border-bottom:1px solid #ffffff10}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-
 .arch-list{display:flex;flex-direction:column;gap:8px}
 .arch-item{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .arch-item.active{border-color:var(--up);outline:1px solid var(--up)}
 .arch-meta{color:var(--mut);font-size:12px;margin-top:2px;line-height:1.3}
 .arch-actions{display:flex;gap:6px;align-items:center}
 .log-del{background:transparent;border:0;color:var(--mut);font-size:18px;padding:4px 6px;cursor:pointer}
-
-.src{font-size:11px;color:var(--mut);text-align:center;margin-top:4px}
-
 details>summary{cursor:pointer;list-style:none;font-size:14px;font-weight:600;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
 details>summary::-webkit-details-marker{display:none}
 details[open]>summary{margin-bottom:10px}
-
-/* Top Sticky Navigation inside header */
 header{flex-direction:column;align-items:stretch;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}
 .hdr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 nav.tabs{background:var(--nav);border:1px solid var(--border);border-radius:12px;display:grid;grid-template-columns:repeat(4,1fr);padding:3px;gap:3px}
@@ -106,13 +96,10 @@ nav.tabs{background:var(--nav);border:1px solid var(--border);border-radius:12px
 body.night .tab.active{color:#120000}
 .tab-dot{position:absolute;top:4px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--up);display:none}
 .tab-dot.show{display:block}
-
-/* Modal Fin */
 .modal-bg{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
 .modal-bg.show{display:flex}
 .modal{width:100%;max-width:360px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
 .modal h3{margin:0 0 8px;font-size:16px}
-
 .toast{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#1f3b57;color:#fff;padding:9px 15px;border-radius:12px;font-size:13px;box-shadow:0 4px 16px #0008;opacity:0;pointer-events:none;transition:opacity .25s;z-index:100;max-width:90%;text-align:center}
 .toast.show{opacity:1}
 body.night .toast{background:#440d0d;color:#ff9b9b;border:1px solid #ff6b6b55}
@@ -141,19 +128,16 @@ body.night .toast{background:#440d0d;color:#ff9b9b;border:1px solid #ff6b6b55}
  </header>
 
  <main>
-  <!-- Alerte globale -->
   <div class="banner" id="banner"><span id="banTxt"></span><small id="banSub"></small><button id="ack">J'ai vu l'alerte</button></div>
 
-  <!-- Bandeau si archive affichée -->
   <div class="view-banner" id="viewBanner">
    <div><b id="viewTitle">Courbe archivée</b><div class="arch-meta" id="viewSub"></div></div>
    <button class="btn sm sec" id="backLiveBtn">Direct</button>
   </div>
 
-  <!-- ÉTAGE 1 : BORD -->
   <section class="view active" id="view-bord">
    <div class="card hero">
-    <div class="press"><span id="pv">--</span><span id="unitMain"> hPa</span></div>
+    <div class="press"><span id="pv" style="font-size:52px;color:inherit;font-weight:700">--</span><span id="unitMain"> hPa</span></div>
     <div class="note" id="age">Aucune mesure</div>
     <div class="trendrow">
      <div class="arrow" id="arrow">→</div>
@@ -185,7 +169,6 @@ body.night .toast{background:#440d0d;color:#ff9b9b;border:1px solid #ff6b6b55}
    </div>
   </section>
 
-  <!-- ÉTAGE 2 : COURBE -->
   <section class="view" id="view-courbe">
    <div class="card">
     <h2><span>Barographe</span><span id="chartRangeLbl" class="arch-meta">6 h</span></h2>
@@ -200,13 +183,18 @@ body.night .toast{background:#440d0d;color:#ff9b9b;border:1px solid #ff6b6b55}
     </div>
     <canvas id="cvFull"></canvas>
     <div class="note" id="chartHint" style="text-align:center"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sec sm" id="marksBtn" style="flex:1">Repères : oui</button><button class="btn sec sm" id="smoothBtn" style="flex:1">Lissage : oui</button></div>
+    <div class="note" style="text-align:center;line-height:1.9">Couleur de la ligne = évolution sur les 3 h précédentes :<br><span class="dot" style="background:var(--up)"></span>hausse <span class="dot" style="background:var(--ok)"></span>stable <span class="dot" style="background:var(--warn)"></span>baisse / attention <span class="dot" style="background:var(--gale)"></span>coup de vent <span class="dot" style="background:var(--storm)"></span>tempête<br>Pointillé : tendance des 3 dernières heures</div>
+   </div>
+   <div class="card" id="anaCard">
+    <h2><span>Analyse de la courbe</span><span class="arch-meta" id="anaRange"></span></h2>
+    <div id="anaBody"></div>
    </div>
    <div class="card">
     <div class="note" style="margin:0;text-align:center">Touchez ou glissez le doigt sur la courbe pour lire l'heure et la pression exacte.</div>
    </div>
   </section>
 
-  <!-- ÉTAGE 3 : ARCHIVES -->
   <section class="view" id="view-archives">
    <div class="card">
     <h2><span>Courbes enregistrées</span><span id="archCount" class="arch-meta">0 courbe</span></h2>
@@ -227,7 +215,6 @@ body.night .toast{background:#440d0d;color:#ff9b9b;border:1px solid #ff6b6b55}
    </div>
   </section>
 
-  <!-- ÉTAGE 4 : RÉGLAGES -->
   <section class="view" id="view-reglages">
    <div class="card">
     <h2><span>Calibrage du capteur</span><span id="calTag" class="arch-meta">0.0</span></h2>
@@ -244,6 +231,7 @@ body.night .toast{background:#440d0d;color:#ff9b9b;border:1px solid #ff6b6b55}
     <h2>Préférences</h2>
     <label class="sw">Alarme sonore et vibration <input type="checkbox" id="optAlarm" checked></label>
     <label class="sw">Garder l'écran allumé <input type="checkbox" id="optWake"></label>
+    <label class="sw">Intervalle de mesure <select id="optInt"><option value="2">2 min</option><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option></select></label>
     <label class="sw">Unité de pression <select id="optUnit"><option value="hPa" selected>hPa</option><option value="mmHg">mmHg</option></select></label>
     <label class="sw"><span>Seuil « Attention » (<span class="u">hPa</span> / 3 h)</span> <input type="number" id="thA" value="2.0" step="0.5" min="1" max="5" style="width:74px;padding:6px;font-size:15px"></label>
    </div>
@@ -266,15 +254,13 @@ body.night .toast{background:#440d0d;color:#ff9b9b;border:1px solid #ff6b6b55}
       <input type="file" id="impFile" accept=".json,application/json" style="display:none">
      </div>
     </details>
+    <div class="note" id="saveInfo" style="margin-top:10px;line-height:1.5"></div>
     <div style="margin-top:10px"><button class="btn sec danger sm" id="clearBtn" style="width:100%">Effacer la courbe en cours</button></div>
    </div>
   </section>
  </main>
-
-
 </div>
 
-<!-- Modale de fin / archivage -->
 <div class="modal-bg" id="endModal">
  <div class="modal">
   <h3>Terminer et archiver la courbe</h3>
@@ -299,14 +285,15 @@ let S={
   range:6, night:false, alarm:true, wake:false,
   thA:2.0, offset:0, unit:'hPa',
   recording:true, sessionId:1, sessionStart:Date.now(), sessionEnd:null,
-  lastSensorT:0
+  lastSensorT:0, marks:true, smooth:true, interval:10
 };
 let LOG=[];
 let ARCH=[];
 let DEMO=null;
+let ACTIVE_DEMO_KIND=null;
 let VIEW_ARCH_ID=null;
 let CURRENT_TAB='bord';
-let scrubX=null; // position tactile sur cvFull
+let scrubX=null;
 let alerted=0, acked=false, wake=null, sensorActive=false, pendingOpenCapture=true;
 
 function loadAll(){
@@ -318,7 +305,6 @@ function loadAll(){
     if(Array.isArray(lg)) LOG=lg;
     const ar=JSON.parse(localStorage.getItem(LS_ARCH)||'null');
     if(Array.isArray(ar)) ARCH=ar;
-    // Migration douce depuis v4 / v2 / v1 si v5 est vide
     if(!LOG.length && !ARCH.length){
       const st4=JSON.parse(localStorage.getItem('baro_state_v4')||'null');
       const lg4=JSON.parse(localStorage.getItem('baro_log_v4')||'null');
@@ -356,7 +342,6 @@ function toast(msg){
   clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('show'),2500);
 }
 
-/* Navigation par onglets */
 function switchTab(tab){
   CURRENT_TAB=tab;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+tab));
@@ -390,13 +375,29 @@ function addSample(pRaw, src='manual', t=Date.now(), force=false){
   }
   LOG.push({id:Date.now()+'_'+Math.random().toString(36).slice(2,6), t, pRaw:+pRaw.toFixed(2), src});
   LOG.sort((a,b)=>a.t-b.t);
-  if(LOG.length>MAX_ENTRIES) LOG=LOG.slice(LOG.length-MAX_ENTRIES);
+  thinOld();
+  if(LOG.length>MAX_ENTRIES){
+    const cut=LOG.splice(0,LOG.length-MAX_ENTRIES+500);
+    if(cut.length>=2){
+      const ps=cut.map(x=>x.pRaw);
+      ARCH.push({id:Date.now()+'_auto',name:'Auto '+fmtShortDate(cut[0].t)+' → '+fmtShortDate(cut[cut.length-1].t),startT:cut[0].t,endT:cut[cut.length-1].t,minP:Math.min(...ps),maxP:Math.max(...ps),pts:cut.map(x=>({t:x.t,pRaw:x.pRaw,src:x.src}))});
+      saveArch(); toast('Anciens points archivés automatiquement');
+    }
+  }
   if(src==='sensor'){S.lastSensorT=t; pendingOpenCapture=false; saveState();}
   saveLog(); render();
   return true;
 }
 
-/* Capteur Capacitor */
+function thinOld(){
+  const lim=Date.now()-24*H, seen=new Set(); const out=[];
+  for(const x of LOG){
+    if(x.t>=lim||x.src!=='sensor'){out.push(x);continue;}
+    const key=Math.floor(x.t/(30*M));
+    if(!seen.has(key)){seen.add(key);out.push(x);}
+  }
+  if(out.length!==LOG.length) LOG=out;
+}
 function plug(n){
   const C=window.Capacitor;
   if(!C||!(C.isNativePlatform&&C.isNativePlatform())) return null;
@@ -417,7 +418,7 @@ async function startSensor(){
         if(!(p>800&&p<1100)) return;
         $('src').textContent='Source : capteur du téléphone (actif)';
         if(!S.recording) return;
-        if(pendingOpenCapture || (now - S.lastSensorT) >= 5*M){
+        if(pendingOpenCapture || (now - S.lastSensorT) >= (+S.interval||10)*M){
           if(addSample(p,'sensor',now,false)) toast('Mesure capteur enregistrée ('+fmt(p+S.offset)+' '+S.unit+')');
         }
       });
@@ -428,7 +429,6 @@ async function startSensor(){
   }catch(e){$('src').textContent='Erreur capteur : '+e;}
 }
 
-/* Tendance sur 3 h */
 function trend(){
   const h=activeData(); if(h.length<2) return null;
   const now=h[h.length-1], target=now.t-3*H;
@@ -477,13 +477,13 @@ function renderArchives(){
       +'<div style="min-width:0"><div><b>'+esc(a.name)+'</b>'+(isAct?' <span class="badge arch">AFFICHÉE</span>':'')+'</div>'
       +'<div class="arch-meta">'+period+'<br>'+a.pts.length+' pts · '+mm+'</div></div>'
       +'<div class="arch-actions">'
-      +'<button class="btn sec sm" data-view="'+a.id+'">Voir</button>'
-      +'<button class="log-del" data-delarch="'+a.id+'" title="Supprimer">×</button>'
+      +'<button class="btn sec sm" data-view="'+esc(a.id)+'">Voir</button>'
+      +'<button class="log-del" data-delarch="'+esc(a.id)+'" title="Supprimer">×</button>'
       +'</div></div>';
   }).join('');
   list.querySelectorAll('[data-view]').forEach(btn=>{
     btn.onclick=()=>{
-      DEMO=null; VIEW_ARCH_ID=btn.dataset.view; S.range=0; syncChips();
+      DEMO=null; ACTIVE_DEMO_KIND=null; VIEW_ARCH_ID=btn.dataset.view; S.range=0; syncChips();
       render(); switchTab('courbe');
     };
   });
@@ -546,6 +546,8 @@ function render(){
     if(!DEMO&&!ar) alertLogic(lv); else $('banner').classList.remove('show');
   }
   renderArchives();
+  calInfo();
+  renderAnalysis();
   drawAll();
 }
 
@@ -580,7 +582,6 @@ function fire(){
   }catch(e){}
 }
 
-/* Graphiques */
 function drawCanvas(cv, rangeH, isInteractive){
   const r=cv.getBoundingClientRect(); if(r.width<10||r.height<10) return;
   const dpr=window.devicePixelRatio||1;
@@ -601,14 +602,18 @@ function drawCanvas(cv, rangeH, isInteractive){
   const maxT=ar&&!DEMO ? data[data.length-1].t : Math.max(Date.now(),data[data.length-1].t);
   let t0 = rangeH===0 ? data[0].t : maxT - rangeH*H;
   if(rangeH===0 && maxT-t0 < 1*H) t0 = maxT - 1*H;
-  const pts=data.filter(s=>s.t>=t0).map(s=>({t:s.t,p:s.p*F()}));
+  let pts=data.filter(s=>s.t>=t0).map(s=>({t:s.t,p:s.p*F()}));
   if(pts.length<2){
     c.fillStyle=mut;c.font='13px sans-serif';c.textAlign='center';c.fillText('Pas assez de points sur cette durée',W/2,Ht/2);
     if(isInteractive) $('chartHint').textContent='Essayez « Tout » ou une durée plus longue.';
     return;
   }
+  if(S.smooth!==false && pts.length>3){
+    const hw=Math.max(8*M,(maxT-t0)/80), src=pts;
+    pts=src.map(s=>{let a=0,n=0;for(const q of src){if(Math.abs(q.t-s.t)<=hw){a+=q.p;n++;}}return {t:s.t,p:a/n};});
+  }
   let mn=Math.min(...pts.map(s=>s.p)), mx=Math.max(...pts.map(s=>s.p));
-  if(mx-mn<4*F()){const m=(mx+mn)/2;mn=m-2*F();mx=m+2*F();}
+  if(mx-mn<8*F()){const m=(mx+mn)/2;mn=m-4*F();mx=m+4*F();}
   const pad=(mx-mn)*0.12; mn-=pad; mx+=pad;
   const spanMs=Math.max(1,maxT-t0);
   const X=t=>L+(t-t0)/spanMs*(W-L-R), Y=p=>T+(mx-p)/(mx-mn)*(Ht-T-B);
@@ -626,9 +631,74 @@ function drawCanvas(cv, rangeH, isInteractive){
     const lbl=spanMs>30*H?fmtShortDate(t):(String(d.getHours()).padStart(2,'0')+'h');
     c.fillText(lbl,X(t),Ht-5);
   }
-  c.strokeStyle=acc;c.lineWidth=isInteractive?2.5:2;c.lineJoin='round';c.beginPath();
-  pts.forEach((s,i)=>i?c.lineTo(X(s.t),Y(s.p)):c.moveTo(X(s.t),Y(s.p)));c.stroke();
+  c.lineJoin='round';c.lineCap='round';
+  if(isInteractive&&S.marks!==false){
+    const V=n=>css.getPropertyValue(n).trim();
+    const colOf={'-1':V('--up'),'0':V('--ok'),'1':V('--warn'),'2':V('--warn'),'3':V('--gale'),'4':V('--storm')};
+    let k=0;
+    c.lineWidth=3.5;
+    for(let j=1;j<pts.length;j++){
+      while(pts[k].t<pts[j].t-3*H) k++;
+      const kk=(k<j)?k:0;
+      const enough=(pts[j].t-pts[0].t)>=1.5*H;
+      c.strokeStyle=enough?colOf[level((pts[j].p-pts[kk].p)/F())]:mut;
+      c.beginPath();c.moveTo(X(pts[j-1].t),Y(pts[j-1].p));c.lineTo(X(pts[j].t),Y(pts[j].p));c.stroke();
+    }
+  } else {
+    c.strokeStyle=acc;c.lineWidth=isInteractive?2.5:2;c.beginPath();
+    pts.forEach((s,i)=>i?c.lineTo(X(s.t),Y(s.p)):c.moveTo(X(s.t),Y(s.p)));c.stroke();
+  }
+  c.lineCap='butt';
   const e=pts[pts.length-1];c.fillStyle=acc;c.beginPath();c.arc(X(e.t),Y(e.p),isInteractive?4.5:3.5,0,7);c.fill();
+
+  if(isInteractive && S.marks!==false){
+    const cardBg=css.getPropertyValue('--card').trim();
+    let iMax=0,iMin=0; pts.forEach((s,i)=>{if(s.p>pts[iMax].p)iMax=i;if(s.p<pts[iMin].p)iMin=i;});
+    const w=pts.filter(s=>s.t>=maxT-3*H);
+    if(w.length>=3){
+      const tt=w[0].t;let sx=0,sy=0,sxy=0,sxx=0;
+      w.forEach(s=>{const x=(s.t-tt)/H;sx+=x;sy+=s.p;sxy+=x*s.p;sxx+=x*x;});
+      const n=w.length,den=n*sxx-sx*sx;
+      if(den>0){
+        const m=(n*sxy-sx*sy)/den,bb=(sy-m*sx)/n,xe=(w[n-1].t-tt)/H;
+        c.strokeStyle=txt;c.lineWidth=2;c.setLineDash([7,5]);c.beginPath();
+        c.moveTo(X(w[0].t),Y(bb));c.lineTo(X(w[n-1].t),Y(bb+m*xe));c.stroke();c.setLineDash([]);
+      }
+    }
+    const pill=(x,y,label,col)=>{
+      c.font='bold 11px sans-serif';
+      const tw=c.measureText(label).width+12, ph=18;
+      const px=Math.max(L,Math.min(W-R-tw,x-tw/2)), py=Math.max(T,Math.min(Ht-B-ph,y));
+      c.fillStyle=cardBg;c.strokeStyle=col;c.lineWidth=1.5;
+      c.beginPath();c.roundRect?c.roundRect(px,py,tw,ph,9):c.rect(px,py,tw,ph);c.fill();c.stroke();
+      c.fillStyle=col;c.textAlign='center';c.fillText(label,px+tw/2,py+13);
+    };
+    const dot=(i,col)=>{
+      const x=X(pts[i].t),y=Y(pts[i].p);
+      c.fillStyle=cardBg;c.beginPath();c.arc(x,y,8,0,7);c.fill();
+      c.fillStyle=col;c.beginPath();c.arc(x,y,5.5,0,7);c.fill();
+    };
+    const V=n=>css.getPropertyValue(n).trim();
+    const last=pts.length-1;
+    if(iMax!==iMin){
+      dot(iMax,V('--up'));pill(X(pts[iMax].t),Y(pts[iMax].p)-30,'▲ '+pts[iMax].p.toFixed(1),V('--up'));
+      dot(iMin,V('--warn'));pill(X(pts[iMin].t),Y(pts[iMin].p)+12,'▼ '+pts[iMin].p.toFixed(1),V('--warn'));
+    }
+    if(last!==iMax&&last!==iMin){
+      dot(last,txt);pill(X(pts[last].t)-28,Y(pts[last].p)+(Y(pts[last].p)<(Ht-T-B)/2?12:-30),'Maint. '+pts[last].p.toFixed(1),txt);
+    } else dot(last,txt);
+    let bi=-1,bj=-1,bd=0,k=0;
+    for(let j=1;j<pts.length;j++){
+      while(pts[k].t<pts[j].t-3*H) k++;
+      const dd=pts[j].p-pts[k].p;
+      if(k<j&&dd<bd){bd=dd;bi=k;bj=j;}
+    }
+    if(bi>=0&&bd<=-1*F()){
+      const mx2=(X(pts[bi].t)+X(pts[bj].t))/2,my2=(Y(pts[bi].p)+Y(pts[bj].p))/2;
+      c.strokeStyle=txt;c.lineWidth=1.5;c.beginPath();c.moveTo(X(pts[bi].t),Y(pts[bi].p)-9);c.lineTo(X(pts[bj].t),Y(pts[bj].p)-9);c.stroke();
+      pill(mx2,my2-34,'Pire baisse '+bd.toFixed(1)+' / 3 h',V('--gale'));
+    }
+  }
 
   if(isInteractive){
     if(scrubX!==null){
@@ -650,7 +720,6 @@ function drawAll(){
   drawCanvas($('cvFull'),S.range,true);
 }
 
-/* Lecture tactile sur cvFull */
 const cvFull=$('cvFull');
 const handleScrub=ev=>{
   const r=cvFull.getBoundingClientRect();
@@ -663,7 +732,6 @@ cvFull.addEventListener('pointermove',ev=>{if(ev.buttons===1||ev.pointerType==='
 cvFull.addEventListener('pointerup',()=>{scrubX=null;drawCanvas(cvFull,S.range,true);});
 cvFull.addEventListener('pointerleave',()=>{scrubX=null;drawCanvas(cvFull,S.range,true);});
 
-/* Modale Fin / Archivage */
 $('endSessionBtn').onclick=()=>{
   const defName=LOG.length>=2?('Courbe '+fmtShortDate(LOG[0].t)+' → '+fmtShortDate(LOG[LOG.length-1].t)):('Session #'+S.sessionId);
   $('endModalName').value=defName;
@@ -701,7 +769,6 @@ $('newSessionBtn').onclick=()=>{
 };
 $('backLiveBtn').onclick=()=>{VIEW_ARCH_ID=null; DEMO=null; ACTIVE_DEMO_KIND=null; S.range=6; syncDemoButtons(); syncChips(); render();};
 
-/* Démonstrations isolées */
 function demo(kind){
   const k=i=>Math.max(0,i-36);
   const profiles={stable:i=>1016+Math.sin(i/9)*0.3, slow:i=>1018-k(i)*0.042, gale:i=>1015-k(i)*0.2, storm:i=>1012-k(i)*0.31, rise:i=>1004+k(i)*0.11};
@@ -710,7 +777,6 @@ function demo(kind){
   for(let i=0;i<=n;i++) DEMO.push({t:now-(n-i)*5*M,pRaw:+(f(i)+(Math.random()-.5)*0.1).toFixed(1)});
   VIEW_ARCH_ID=null; render(); switchTab('courbe'); toast('Démo « '+kind+' » activée');
 }
-let ACTIVE_DEMO_KIND=null;
 function syncDemoButtons(){
   document.querySelectorAll('[data-demo]').forEach(b=>b.classList.toggle('on',!!DEMO&&b.dataset.demo===ACTIVE_DEMO_KIND));
 }
@@ -718,7 +784,6 @@ document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>{ACTIVE_DEMO_K
 $('exitDemoBtn').onclick=()=>{DEMO=null;ACTIVE_DEMO_KIND=null;syncDemoButtons();render();toast('Retour aux données réelles');};
 $('quickDemoBtn').onclick=()=>{switchTab('archives');$('demoCard').scrollIntoView({behavior:'smooth',block:'nearest'});};
 
-/* Sauvegarde externe */
 function downloadFile(name,content,type){
   const blob=new Blob([content],{type}), a=document.createElement('a');
   a.href=URL.createObjectURL(blob); a.download=name;
@@ -727,7 +792,7 @@ function downloadFile(name,content,type){
 }
 $('expJsonBtn').onclick=()=>{
   downloadFile('barometre_courbes.json',JSON.stringify({app:'Barometre_Azzura',version:5,exportedAt:new Date().toISOString(),state:S,log:LOG,archives:ARCH},null,2),'application/json');
-  toast('JSON exporté');
+  S.lastExport=Date.now();saveState();updateSaveInfo();toast('JSON exporté');
 };
 $('expCsvBtn').onclick=()=>{
   const pts=activeData(); if(!pts.length){toast('Aucune donnée');return;}
@@ -756,7 +821,6 @@ $('impFile').onchange=e=>{
   r.readAsText(f);
 };
 
-/* Événements */
 $('addBtn').onclick=()=>{
   const v=parseFloat($('manual').value.replace(',','.'))/F();
   if(!(v>870&&v<1090)){toast('Valeur hors limites ('+fmt(870)+' à '+fmt(1090)+' '+S.unit+')');return;}
@@ -770,18 +834,19 @@ $('clearBtn').onclick=()=>{
 };
 const rangeLabels={3:'3 h',6:'6 h',12:'12 h',24:'24 h',72:'3 j',168:'7 j',0:'Tout'};
 function syncChips(){
-  document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',+b.dataset.r===S.range));
+  document.querySelectorAll('.chip[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===S.range));
   $('chartRangeLbl').textContent=rangeLabels[S.range]||(S.range+' h');
 }
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{S.range=+b.dataset.r;saveState();syncChips();drawAll();});
+document.querySelectorAll('.chip[data-r]').forEach(b=>b.onclick=()=>{S.range=+b.dataset.r;saveState();syncChips();drawAll();});
 $('nightBtn').onclick=()=>{S.night=!S.night;saveState();applyNight();};
 function applyNight(){document.body.classList.toggle('night',S.night);$('nightBtn').textContent=S.night?'☀':'🌙';drawAll();}
+$('optInt').onchange=e=>{S.interval=+e.target.value;saveState();toast('Mesure toutes les '+S.interval+' min');};
 $('optAlarm').onchange=e=>{S.alarm=e.target.checked;saveState();};
 $('thA').onchange=e=>{
   const v=(parseFloat(e.target.value)||2)/F();
   S.thA=Math.max(1,Math.min(5,+v.toFixed(2))); saveState(); applyUnit(); render();
 };
-$('optUnit').onchange=e=>{S.unit=e.target.value;saveState();applyUnit();calInfo();render();};
+$('optUnit').onchange=e=>{S.unit=e.target.value;saveState();applyUnit();render();};
 async function setWake(on){
   try{
     const K=plug('AzzuraBord');
@@ -812,30 +877,188 @@ function applyUnit(){
     ['var(--storm)','−'+d(10)+' ou moins','Tempête possible']
   ];
   $('scaleTbl').innerHTML=rows.map(r=>'<tr><td><span class="dot" style="background:'+r[0]+'"></span>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('');
+  calInfo();
 }
+
 function calInfo(){
-  const txt=S.offset?('Correction : '+(S.offset>0?'+':'')+(S.offset*F()).toFixed(1)+' '+S.unit):'Aucune correction active';
-  $('calInfo').textContent=txt;
-  $('calTag').textContent=S.offset?((S.offset>0?'+':'')+(S.offset*F()).toFixed(1)+' '+S.unit):'0.0';
-  $('calQuick').textContent=S.offset?('Corr. '+(S.offset>0?'+':'')+(S.offset*F()).toFixed(1)):'';
+  const o=S.offset*F();
+  const txt=(o>0?'+':'')+o.toFixed(1)+' '+S.unit;
+  $('calTag').textContent=txt;
+  $('calQuick').textContent=S.offset?('Calibrage '+txt):'';
+  $('calInfo').textContent=S.offset?('Correction appliquée : '+txt):'Aucun calibrage appliqué.';
 }
 $('calBtn').onclick=()=>{
   const ref=parseFloat($('calRef').value.replace(',','.'))/F();
-  if(!(ref>870&&ref<1090)){toast('Valeur hors limites ('+fmt(870)+' à '+fmt(1090)+' '+S.unit+')');return;}
-  const last=LOG[LOG.length-1];
-  if(!last){toast('Aucune mesure réelle à calibrer');return;}
-  S.offset=+(ref-last.pRaw).toFixed(2); saveState(); calInfo(); render(); $('calRef').value='';
-  toast('Calibrage appliqué');
+  if(!(ref>870&&ref<1090)){toast('Valeur hors limites');return;}
+  if(!LOG.length){toast('Ajoutez d\'abord une mesure');return;}
+  const lastRaw=LOG[LOG.length-1].pRaw;
+  S.offset=+(ref-lastRaw).toFixed(2); saveState();
+  $('calRef').value=''; render(); toast('Calibrage appliqué');
 };
-$('calReset').onclick=()=>{S.offset=0;saveState();calInfo();render();toast('Calibrage retiré');};
-window.addEventListener('resize',drawAll);
+$('calReset').onclick=()=>{S.offset=0;saveState();render();toast('Calibrage retiré');};
 
-/* Démarrage */
+/* Analyse de la courbe */
+function slopeOf(w){
+  const n=w.length; if(n<3) return null;
+  const t0=w[0].t; let sx=0,sy=0,sxy=0,sxx=0;
+  for(const s of w){const x=(s.t-t0)/H;sx+=x;sy+=s.p;sxy+=x*s.p;sxx+=x*x;}
+  const den=n*sxx-sx*sx; if(den<=0) return null;
+  return (n*sxy-sx*sy)/den;
+}
+function winOf(data,from,to){return data.filter(s=>s.t>=from&&s.t<=to);}
+function renderAnalysis(){
+  const body=$('anaBody'); if(!body) return;
+  const data=activeData();
+  $('anaRange').textContent=rangeLabels[S.range]||'';
+  if(data.length<3){body.innerHTML='<div class="note">Pas assez de mesures pour analyser (minimum 3 points).</div>';return;}
+  const e=data[data.length-1].t, f=F();
+  const sg=v=>(v>0?'+':'')+(v*f).toFixed(1);
+  const rows=[];let rate3=null,usedH=null;
+  [1,3,6,12,24].forEach(hh=>{
+    const w=winOf(data,e-hh*H,e), span=w.length?(w[w.length-1].t-w[0].t):0;
+    const sl=(w.length>=3&&span>=0.7*hh*H)?slopeOf(w):null;
+    if(sl===null){rows.push('<tr><td>'+hh+' h</td><td>—</td><td class="arch-meta">pas assez de données</td></tr>');return;}
+    const r3=sl*3; if(rate3===null&&hh>=3){rate3=r3;usedH=hh;}
+    const lv=level(r3);
+    rows.push('<tr><td>'+hh+' h</td><td>'+sg(sl*hh)+' '+S.unit+'</td><td>'+NAMES[lv]+'</td></tr>');
+  });
+  if(rate3===null){
+    const sl=slopeOf(data); if(sl!==null){rate3=sl*3;usedH=Math.max(0.5,(e-data[0].t)/H);}
+  }
+  let verdict='Indéterminée',txt='';
+  if(rate3!==null){
+    const lv=level(rate3);
+    const names={'-1':'Tendance à la hausse','0':'Pression stable','1':'Légère baisse','2':'Baisse marquée : attention','3':'Chute rapide : coup de vent probable','4':'Chute très rapide : tempête possible'};
+    verdict=names[lv];
+    txt='Vitesse estimée : '+sg(rate3)+' '+S.unit+' par 3 h';
+    if(usedH) txt+=' (calculée sur '+(usedH<1?Math.round(usedH*60)+' min':usedH.toFixed(usedH%1?1:0)+' h')+').';
+    const a=winOf(data,e-1.5*H,e), b=winOf(data,e-3*H,e-1.5*H);
+    const sa=slopeOf(a), sb=slopeOf(b);
+    if(sa!==null&&sb!==null){
+      const dd=(sa-sb)*3;
+      if(rate3<-1&&dd<-0.7) txt+=' La baisse s\'accélère.';
+      else if(rate3<-1&&dd>0.7) txt+=' La baisse ralentit.';
+      else if(rate3>1&&dd>0.7) txt+=' La hausse s\'accélère.';
+      else if(rate3>1&&dd<-0.7) txt+=' La hausse ralentit.';
+      else if(Math.abs(rate3)<=1&&sa*3<-1) txt+=' Début de baisse sur la dernière heure et demie.';
+      else if(Math.abs(rate3)<=1&&sa*3>1) txt+=' Début de remontée sur la dernière heure et demie.';
+    }
+  }
+  const all=range=>data.filter(s=>S.range===0||s.t>=e-S.range*H);
+  const v=all(); let mn=v[0],mx=v[0];
+  v.forEach(s=>{if(s.p<mn.p)mn=s;if(s.p>mx.p)mx=s;});
+  const amp=(mx.p-mn.p);
+  txt+=' Sur la période affichée : max '+(mx.p*f).toFixed(1)+' ('+fmtTime(mx.t)+'), min '+(mn.p*f).toFixed(1)+' ('+fmtTime(mn.t)+'), amplitude '+(amp*f).toFixed(1)+' '+S.unit+'.';
+
+  let prof='';
+  {
+    const sp=v[v.length-1].t-v[0].t;
+    if(sp<3*H) prof='<div class="note">Période de moins de 3 h : choisissez 6 h, 12 h, 24 h ou « Tout » pour obtenir le profil détaillé.</div>';
+    else{
+      const cnt={'-1':0,'0':0,'1':0,'2':0,'3':0,'4':0};let tot=0,k=0,worst=0,wj=-1,best=0;
+      for(let j=1;j<v.length;j++){
+        while(v[k].t<v[j].t-3*H) k++;
+        if(v[j].t-v[0].t<2.5*H) continue;
+        const d=v[j].p-v[k].p, wt=Math.min(v[j].t-v[j-1].t,30*M);
+        cnt[level(d)]+=wt;tot+=wt;
+        if(d<worst){worst=d;wj=j;} if(d>best)best=d;
+      }
+      if(tot>0){
+        const lw=level(worst);
+        let pn;
+        if(lw>=2) pn={2:'Épisode de dégradation',3:'Profil coup de vent',4:'Profil tempête'}[lw];
+        else if(best>1&&worst>=-1) pn='Profil remontée';
+        else if(best>1) pn='Variable : baisse puis remontée';
+        else pn='Profil stable';
+        const order=['4','3','2','1','0','-1'];
+        const trs=order.filter(q=>cnt[q]>0).map(q=>'<tr><td><span class="dot" style="background:'+({'-1':'var(--up)','0':'var(--ok)','1':'var(--warn)','2':'var(--warn)','3':'var(--gale)','4':'var(--storm)'}[q])+'"></span>'+NAMES[q]+'</td><td>'+Math.round(cnt[q]/tot*100)+' %</td></tr>').join('');
+        prof='<div class="ana-verdict" style="margin-top:14px">Période : '+pn+'</div><div class="ana-txt">'
+          +(wj>=0&&worst<=-1?'Pire passage : '+sg(worst)+' '+S.unit+' sur 3 h, vers '+fmtTime(v[wj].t)+' ('+NAMES[lw]+'). ':'Aucune baisse notable sur 3 h. ')
+          +(best>1?'Plus forte hausse : '+sg(best)+' '+S.unit+' sur 3 h.':'')+'</div>'
+          +'<table class="ana-tbl"><tr><td class="arch-meta">Temps passé en</td><td class="arch-meta">Part</td></tr>'+trs+'</table>';
+      }
+    }
+  }
+  body.innerHTML='<div class="arch-meta">Maintenant</div><div class="ana-verdict">'+verdict+'</div><div class="ana-txt">'+txt+'</div>'
+    +prof+'<div class="ana-verdict" style="margin-top:14px;font-size:13px;color:var(--mut)">Détail par fenêtre</div><table class="ana-tbl"><tr><td class="arch-meta">Fenêtre</td><td class="arch-meta">Variation</td><td class="arch-meta">Niveau</td></tr>'+rows.join('')+'</table>'
+    +'<div class="note">Aide à la décision uniquement. Ne remplace pas les bulletins météo marine.</div>';
+}
+$('marksBtn').onclick=()=>{S.marks=!(S.marks!==false);saveState();syncMarks();drawAll();};
+$('smoothBtn').onclick=()=>{S.smooth=!(S.smooth!==false);saveState();syncMarks();drawAll();};
+function syncMarks(){$('marksBtn').textContent='Repères : '+(S.marks!==false?'oui':'non');$('smoothBtn').textContent='Lissage : '+(S.smooth!==false?'oui':'non');}
+
+/* Sécurité des données */
+let lastWrite=0, persisted=null, idbOK=false, mirrorT=null;
+const IDB={
+  db:null,
+  open(){return new Promise(res=>{try{const r=indexedDB.open('baro_db',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{IDB.db=r.result;idbOK=true;res(IDB.db);};r.onerror=()=>res(null);}catch(e){res(null);}});},
+  set(k,v){return new Promise(res=>{if(!IDB.db)return res(false);try{const tx=IDB.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false);}catch(e){res(false);}});},
+  get(k){return new Promise(res=>{if(!IDB.db)return res(null);try{const q=IDB.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result===undefined?null:q.result);q.onerror=()=>res(null);}catch(e){res(null);}});}
+};
+function mirror(){
+  clearTimeout(mirrorT);
+  mirrorT=setTimeout(async()=>{
+    if(!IDB.db||(!LOG.length&&!ARCH.length)) return;
+    await IDB.set('state',JSON.stringify(S));await IDB.set('log',JSON.stringify(LOG));await IDB.set('arch',JSON.stringify(ARCH));
+    updateSaveInfo();
+  },500);
+}
+function touch(){lastWrite=Date.now();mirror();updateSaveInfo();}
+['saveState','saveLog','saveArch'].forEach(n=>{const f=window[n];window[n]=function(){f();touch();};});
+function updateSaveInfo(){
+  const el=$('saveInfo'); if(!el) return;
+  const t=lastWrite?new Date(lastWrite):null;
+  const hm=t?String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'):'—';
+  const ex=S.lastExport?fmtTime(S.lastExport):'jamais';
+  const old=!S.lastExport||(Date.now()-S.lastExport>7*24*H);
+  el.innerHTML='Sur l\'appareil : '+LOG.length+' point(s) + '+ARCH.length+' courbe(s) archivée(s). Dernière écriture : '+hm+'.<br>'
+    +'Copie de secours interne : '+(idbOK?'active':'indisponible')+' · Stockage protégé : '+(persisted===true?'oui':persisted===false?'non accordé':'inconnu')+'.<br>'
+    +'Dernier export JSON : '+ex+(old?' <b>⚠ pensez à exporter</b>':'');
+}
+async function initSafety(wasEmpty){
+  await IDB.open();
+  try{if(navigator.storage&&navigator.storage.persist) persisted=await navigator.storage.persist();}catch(e){}
+  if(wasEmpty&&IDB.db){
+    const lg=await IDB.get('log'), ar=await IDB.get('arch'), st=await IDB.get('state');
+    let L=[],A=[];
+    try{L=JSON.parse(lg||'[]');A=JSON.parse(ar||'[]');}catch(e){}
+    if((L.length||A.length)&&!LOG.length&&!ARCH.length){
+      try{if(st) S=Object.assign(S,JSON.parse(st));}catch(e){}
+      LOG=L;ARCH=A;saveAll();applyNight();applyUnit();syncChips();syncMarks();render();
+      toast('Données restaurées depuis la copie de secours');
+    }
+  }
+  mirror();updateSaveInfo();
+}
+function flushNow(){saveAll();}
+window.addEventListener('pagehide',flushNow);
+window.addEventListener('beforeunload',flushNow);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushNow();});
+function openPrompt(){
+  if(!S.recording||DEMO||plug('CapacitorBarometer')) return;
+  const l=LOG[LOG.length-1];
+  if(!l||Date.now()-l.t>30*M){switchTab('bord');toast('Saisissez la pression actuelle du bord');}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)openPrompt();});
+
+/* Initialisation */
+const LS_WAS_EMPTY=!localStorage.getItem(LS_LOG)&&!localStorage.getItem(LS_ARCH)&&!localStorage.getItem(LS_STATE);
 loadAll();
-$('optAlarm').checked=S.alarm; $('optWake').checked=!!S.wake; if(S.wake) setWake(true);
-syncChips(); applyNight(); applyUnit(); calInfo(); render();
+$('optAlarm').checked=!!S.alarm;
+$('optInt').value=String(S.interval||10);
+thinOld();saveLog();
+$('optWake').checked=!!S.wake;
+applyNight();
+applyUnit();
+syncChips();
+syncMarks();
+render();
 startSensor();
+if(S.wake) setWake(true);
 setInterval(render,60*1000);
+initSafety(LS_WAS_EMPTY).then(openPrompt);
+window.addEventListener('resize',drawAll);
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
 </body>
 </html>
